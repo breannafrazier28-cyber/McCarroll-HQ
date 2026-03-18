@@ -382,6 +382,9 @@
         <div class="nav-title">Family Life</div>
         <button class="nav-btn" data-target="grocery">Grocery + Menu</button>
         <button class="nav-btn" data-target="budget">Budget + Bills</button>
+        <button class="nav-btn" data-target="finance">Income + Expenses</button>
+        <button class="nav-btn" data-target="goals">Savings + Trip Goals</button>
+        <button class="nav-btn" data-target="wishlist">Wishlist</button>
         <button class="nav-btn" data-target="recipes">Recipes</button>
         <button class="nav-btn" data-target="notes">Notes + Brain Dump</button>
       </div>
@@ -461,8 +464,11 @@
             <button class="quick-link" data-go="daily">Daily Planner<small>Plan tomorrow, time block, and roll over tasks.</small></button>
             <button class="quick-link" data-go="weekly">Weekly Planner<small>Map appointments, priorities, and family focus.</small></button>
             <button class="quick-link" data-go="monthly">Monthly Planner<small>Big dates, bill reminders, and monthly goals.</small></button>
-            <button class="quick-link" data-go="grocery">Grocery + Menu<small>Meal ideas, shopping list, and pantry notes.</small></button>
-            <button class="quick-link" data-go="budget">Budget + Bills<small>Track due dates, money notes, and monthly snapshot.</small></button>
+            <button class="quick-link" data-go="grocery">Grocery + Menu<small>Meal ideas, shopping list, pantry notes, and budget.</small></button>
+            <button class="quick-link" data-go="budget">Budget + Bills<small>Jump to money planning and your budget link.</small></button>
+            <button class="quick-link" data-go="finance">Income + Expenses<small>Track what came in, what went out, and monthly spending.</small></button>
+            <button class="quick-link" data-go="goals">Savings + Trip Goals<small>Track progress and see what is needed by your target date.</small></button>
+            <button class="quick-link" data-go="wishlist">Wishlist<small>Keep a running list of wants, rewards, and future buys.</small></button>
             <button class="quick-link" data-go="recipes">Recipes<small>Keep your go-to family meals in one place.</small></button>
             <button class="quick-link" data-go="bre">Bre's Page<small>Personal planning, reminders, and priorities.</small></button>
             <button class="quick-link" data-go="jesse">Jesse's Page<small>Simple, straight-to-the-point daily use.</small></button>
@@ -496,6 +502,18 @@
             <textarea id="dailyTasks" placeholder="Keep this short and realistic."></textarea>
             <label for="dailyRollover" style="margin-top: 12px;">Move to tomorrow</label>
             <textarea id="dailyRollover" class="mini-input" placeholder="Anything unfinished goes here without guilt."></textarea>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3>Hourly Planner</h3>
+          <div class="week-grid">
+            <div class="day-box"><strong>6 AM - 9 AM</strong><textarea id="hourlyMorning"></textarea></div>
+            <div class="day-box"><strong>9 AM - 12 PM</strong><textarea id="hourlyLateMorning"></textarea></div>
+            <div class="day-box"><strong>12 PM - 3 PM</strong><textarea id="hourlyAfternoon"></textarea></div>
+            <div class="day-box"><strong>3 PM - 6 PM</strong><textarea id="hourlyLateAfternoon"></textarea></div>
+            <div class="day-box"><strong>6 PM - 9 PM</strong><textarea id="hourlyEvening"></textarea></div>
+            <div class="day-box"><strong>9 PM+</strong><textarea id="hourlyNight"></textarea></div>
           </div>
         </div>
 
@@ -627,7 +645,11 @@
           </div>
           <div class="card">
             <h3>Grocery List</h3>
-            <label for="produce">Produce</label>
+            <label for="groceryBudget">Grocery budget</label>
+            <input id="groceryBudget" type="text" placeholder="$250" />
+            <label for="grocerySpent" style="margin-top:12px;">Spent so far</label>
+            <input id="grocerySpent" type="text" placeholder="$0" />
+            <label for="produce" style="margin-top:12px;">Produce</label>
             <textarea id="produce" class="mini-input"></textarea>
             <label for="protein" style="margin-top:12px;">Meat / protein</label>
             <textarea id="protein" class="mini-input"></textarea>
@@ -635,6 +657,103 @@
             <textarea id="pantry" class="mini-input"></textarea>
             <label for="snacks" style="margin-top:12px;">Snacks / kids</label>
             <textarea id="snacks" class="mini-input"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="budget" data-title="Budget + Bills" data-subtitle="Keep this clear and light so it stays usable.">
+        <div class="budget-grid">
+          <div class="card">
+            <h3>Budget Dashboard</h3>
+            <label for="budgetSheetLink">Budget spreadsheet link</label>
+            <input id="budgetSheetLink" type="text" placeholder="Paste your Google Sheets link here" />
+            <label for="budgetSummary" style="margin-top:12px;">Quick budget summary</label>
+            <textarea id="budgetSummary" placeholder="Main takeaways, balances, goals, or notes from your spreadsheet."></textarea>
+          </div>
+          <div class="card">
+            <h3>Bills</h3>
+            <label for="billsList">Bills and due dates</label>
+            <textarea id="billsList" placeholder="Rent - 1st&#10;Electric - 12th&#10;Internet - 18th"></textarea>
+          </div>
+          <div class="card">
+            <h3>Money Notes</h3>
+            <label for="moneyNotes">Notes / reminders</label>
+            <textarea id="moneyNotes" placeholder="Upcoming annual fees, school costs, subscriptions, savings goals..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="finance" data-title="Income + Expenses" data-subtitle="Track monthly income, expenses, and quick spending notes in one place.">
+        <div class="grid two">
+          <div class="card">
+            <h3>Monthly Income Tracker</h3>
+            <label for="incomeMonth">Month</label>
+            <input id="incomeMonth" type="text" placeholder="April 2026" />
+            <label for="incomeSources" style="margin-top:12px;">Income sources</label>
+            <textarea id="incomeSources" placeholder="Paychecks, side income, transfers, refunds..."></textarea>
+            <label for="incomeTotal" style="margin-top:12px;">Income total</label>
+            <input id="incomeTotal" type="text" placeholder="$0" />
+          </div>
+          <div class="card">
+            <h3>Expense Tracker</h3>
+            <label for="expenseCategories">Expense log</label>
+            <textarea id="expenseCategories" class="tall" placeholder="Date - Category - Amount - Note&#10;04/01 - Groceries - $112 - Kroger&#10;04/02 - Gas - $40 - QT"></textarea>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:16px;">
+          <div class="card">
+            <h3>Monthly Expense Sheet</h3>
+            <textarea id="monthlyExpenseSheet" class="tall" placeholder="Housing&#10;Utilities&#10;Groceries&#10;Gas&#10;Kids&#10;Fun&#10;Subscriptions&#10;Misc"></textarea>
+          </div>
+          <div class="card">
+            <h3>Expense Notes</h3>
+            <textarea id="expenseNotes" class="tall" placeholder="Anything to review, cut back, or plan for next month."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="goals" data-title="Savings + Trip Goals" data-subtitle="See what you are aiming for, where you stand, and what is needed to stay on track.">
+        <div class="grid two">
+          <div class="card">
+            <h3>Savings Goal</h3>
+            <label for="savingsGoalName">Goal name</label>
+            <input id="savingsGoalName" type="text" placeholder="Emergency fund, Christmas, new car..." />
+            <label for="savingsTarget" style="margin-top:12px;">Target amount</label>
+            <input id="savingsTarget" type="text" placeholder="$5,000" />
+            <label for="savingsCurrent" style="margin-top:12px;">Current saved</label>
+            <input id="savingsCurrent" type="text" placeholder="$1,250" />
+            <label for="savingsDeadline" style="margin-top:12px;">Target date</label>
+            <input id="savingsDeadline" type="date" />
+            <label for="savingsPlan" style="margin-top:12px;">Savings notes / plan</label>
+            <textarea id="savingsPlan" class="mini-input" placeholder="Automatic transfers, side income, no-spend ideas, etc."></textarea>
+            <div class="footer-note" id="savingsTrackerOutput">Add your goal details to see your remaining target and suggested daily pace.</div>
+          </div>
+          <div class="card">
+            <h3>Trip Goal</h3>
+            <label for="tripName">Trip name</label>
+            <input id="tripName" type="text" placeholder="Montreal, beach trip, weekend getaway..." />
+            <label for="tripTarget" style="margin-top:12px;">Trip budget target</label>
+            <input id="tripTarget" type="text" placeholder="$2,000" />
+            <label for="tripCurrent" style="margin-top:12px;">Saved so far</label>
+            <input id="tripCurrent" type="text" placeholder="$400" />
+            <label for="tripDate" style="margin-top:12px;">Trip date</label>
+            <input id="tripDate" type="date" />
+            <label for="tripNotes" style="margin-top:12px;">Trip notes</label>
+            <textarea id="tripNotes" class="mini-input" placeholder="Flights, hotel, gas, food, tickets, shopping, etc."></textarea>
+            <div class="footer-note" id="tripTrackerOutput">Add your trip details to see your remaining target and suggested daily pace.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="wishlist" data-title="Wishlist" data-subtitle="A running list for wants, rewards, future buys, and ideas.">
+        <div class="grid two">
+          <div class="card">
+            <h3>Family Wishlist</h3>
+            <textarea id="familyWishlist" class="tall" placeholder="Item - priority - rough cost - who it is for"></textarea>
+          </div>
+          <div class="card">
+            <h3>Wish Notes</h3>
+            <textarea id="wishNotes" class="tall" placeholder="Sales to watch, birthdays, reward ideas, dream purchases, etc."></textarea>
           </div>
         </div>
       </section>
@@ -764,6 +883,81 @@
       return document.querySelectorAll('input[type="text"], input[type="date"], textarea, select');
     }
 
+    function parseMoney(value) {
+      if (!value) return 0;
+      const cleaned = String(value).replace(/[^0-9.-]/g, '');
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function daysUntil(dateString) {
+      if (!dateString) return null;
+      const target = new Date(dateString + 'T00:00:00');
+      if (Number.isNaN(target.getTime())) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = target - today;
+      return Math.ceil(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function updateGoalTrackers() {
+      const savingsTarget = parseMoney(document.getElementById('savingsTarget')?.value);
+      const savingsCurrent = parseMoney(document.getElementById('savingsCurrent')?.value);
+      const savingsDays = daysUntil(document.getElementById('savingsDeadline')?.value);
+      const savingsRemaining = Math.max(savingsTarget - savingsCurrent, 0);
+      const savingsOutput = document.getElementById('savingsTrackerOutput');
+      if (savingsOutput) {
+        if (savingsTarget > 0 && savingsDays !== null) {
+          const pace = savingsDays > 0 ? (savingsRemaining / savingsDays) : savingsRemaining;
+          savingsOutput.textContent = `Remaining: $${savingsRemaining.toFixed(2)} • Days left: ${savingsDays} • Needed per day: $${pace.toFixed(2)}`;
+        } else {
+          savingsOutput.textContent = 'Add your goal details to see your remaining target and suggested daily pace.';
+        }
+      }
+
+      const tripTarget = parseMoney(document.getElementById('tripTarget')?.value);
+      const tripCurrent = parseMoney(document.getElementById('tripCurrent')?.value);
+      const tripDays = daysUntil(document.getElementById('tripDate')?.value);
+      const tripRemaining = Math.max(tripTarget - tripCurrent, 0);
+      const tripOutput = document.getElementById('tripTrackerOutput');
+      if (tripOutput) {
+        if (tripTarget > 0 && tripDays !== null) {
+          const pace = tripDays > 0 ? (tripRemaining / tripDays) : tripRemaining;
+          tripOutput.textContent = `Remaining: $${tripRemaining.toFixed(2)} • Days left: ${tripDays} • Needed per day: $${pace.toFixed(2)}`;
+        } else {
+          tripOutput.textContent = 'Add your trip details to see your remaining target and suggested daily pace.';
+        }
+      }
+    }
+
+    function updateBudgetLink() {
+      const input = document.getElementById('budgetSheetLink');
+      if (!input) return;
+      let link = document.getElementById('budgetSheetOpenLink');
+      if (!link) {
+        link = document.createElement('a');
+        link.id = 'budgetSheetOpenLink';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.style.display = 'inline-block';
+        link.style.marginTop = '10px';
+        link.style.fontWeight = '700';
+        input.insertAdjacentElement('afterend', link);
+      }
+      if (input.value.trim()) {
+        link.href = input.value.trim();
+        link.textContent = 'Open budget spreadsheet';
+      } else {
+        link.removeAttribute('href');
+        link.textContent = '';
+      }
+    }
+
+    function refreshComputedUI() {
+      updateGoalTrackers();
+      updateBudgetLink();
+    }
+
     function saveData() {
       const data = {};
       getFormFields().forEach(field => {
@@ -782,14 +976,21 @@
             field.value = data[field.id];
           }
         });
+        refreshComputedUI();
       } catch (err) {
         console.error('Could not load planner data', err);
       }
     }
 
     getFormFields().forEach(field => {
-      field.addEventListener('input', saveData);
-      field.addEventListener('change', saveData);
+      field.addEventListener('input', () => {
+        saveData();
+        refreshComputedUI();
+      });
+      field.addEventListener('change', () => {
+        saveData();
+        refreshComputedUI();
+      });
     });
 
     document.getElementById('saveBtn').addEventListener('click', () => {
@@ -831,6 +1032,7 @@
     });
 
     loadData();
+    refreshComputedUI();
     const savedSection = localStorage.getItem('mccarroll-hq-current-section') || 'dashboard';
     showSection(savedSection);
   </script>
